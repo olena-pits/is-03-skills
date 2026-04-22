@@ -63,8 +63,13 @@ excalidraw-monorepo/
 
 ## Skills
 
-<!-- Add your Agent Skills here during the workshop -->
+Skills live in `.agents/skills/`. Each skill has a `SKILL.md` with usage guidance and may include `scripts/` (executable automation) and `references/` (reference docs loaded on demand).
 
-Available skills in this project:
-
-- **creating-excalidraw-components** (`.agents/skills/`) — Create React components following Excalidraw's patterns and conventions
+| Skill | When to use |
+|-------|-------------|
+| `adding-excalidraw-actions` | Add a toolbar button, keyboard shortcut, context menu item, or any `perform()`-based action |
+| `creating-excalidraw-components` | Create a new React component — panel, dialog, toolbar item, or property editor |
+| `working-with-excalidraw-elements` | Create, mutate, or query canvas elements; add a new element type |
+| `writing-excalidraw-tests` | Write or fix Vitest + React Testing Library tests for components, actions, or element logic |
+| `scaffold-excalidraw-action` | Generate action + test boilerplate via `scripts/scaffold-action.sh <ActionName>` |
+| `debugging-excalidraw` | Diagnose rendering glitches, AppState bugs, action side-effects, or test failures; loads focused reference docs on demand |
