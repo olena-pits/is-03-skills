@@ -13,9 +13,9 @@ Use this skill when the user needs to add a new user-triggered operation — too
 
 ## How to create an action
 1. Create the action file in `packages/excalidraw/actions/`
-2. Define the action with `register()` from `../actionManager`
+2. Define the action with `register()` from `./register`
 3. Export it from `packages/excalidraw/actions/index.ts`
-4. Register it in `packages/excalidraw/actions/manager.ts`
+4. Register it in `packages/excalidraw/actions/manager.tsx`
 5. Add a keyboard shortcut in `packages/excalidraw/keys.ts` (if needed)
 6. Add a toolbar or menu entry in the relevant component (if needed)
 

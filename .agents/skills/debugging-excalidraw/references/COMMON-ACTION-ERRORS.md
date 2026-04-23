@@ -3,9 +3,12 @@
 # Common Action Errors in Excalidraw
 
 ## perform() return value
-- MUST return `{ elements, appState, commitToHistory }` or exactly `false`
-- Returning `null`, `undefined`, or an object missing `commitToHistory` silently breaks the action
-- Use `commitToHistory: true` for permanent changes, `false` for preview/hover effects
+- MUST return `{ elements, appState, captureUpdate }` or exactly `false`
+- Returning `null`, `undefined`, or an object missing `captureUpdate` silently breaks the action
+- Use `captureUpdate: CaptureUpdateAction.IMMEDIATELY` for permanent changes
+- Use `captureUpdate: CaptureUpdateAction.EVENTUALLY` for changes that can be batched
+- Use `captureUpdate: CaptureUpdateAction.NEVER` for preview/hover effects
+- `CaptureUpdateAction` is imported from `@excalidraw/element`
 
 ## Element mutation
 - Elements are immutable — NEVER mutate an element object directly
@@ -19,7 +22,7 @@
 
 ## Action registration checklist
 - Exported from `packages/excalidraw/actions/index.ts`
-- Added to the array in `packages/excalidraw/actions/manager.ts`
+- Added to the array in `packages/excalidraw/actions/manager.tsx`
 - Action `name` is unique — duplicate names silently shadow each other
 
 ## keyTest pitfalls

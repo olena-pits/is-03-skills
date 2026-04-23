@@ -29,12 +29,18 @@ Elements are immutable. Produce new objects rather than mutating in place:
 
 ```ts
 import { mutateElement } from "@excalidraw/element";
+import { randomInteger } from "@excalidraw/common";
 
 // In-place mutation (valid only inside actions or during render):
-mutateElement(element, { strokeColor: "#ff0000" });
+mutateElement(element, elementsMap, { strokeColor: "#ff0000" });
 
 // Preferred in reducers — produce a new element:
-const updated = { ...element, strokeColor: "#ff0000", version: element.version + 1 };
+const updated = {
+  ...element,
+  strokeColor: "#ff0000",
+  version: element.version + 1,
+  versionNonce: randomInteger(),
+};
 ```
 
 ## How to query elements

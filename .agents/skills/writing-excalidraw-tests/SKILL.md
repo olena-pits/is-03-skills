@@ -44,6 +44,7 @@ describe("MyComponent", () => {
 ## How to write an action test
 
 ```ts
+import { CaptureUpdateAction } from "@excalidraw/element";
 import { actionMyFeature } from "./actionMyFeature";
 import { makeAppState, makeElement } from "../tests/test-utils";
 
@@ -53,7 +54,7 @@ describe("actionMyFeature", () => {
     const appState = makeAppState();
     const result = actionMyFeature.perform(elements, appState, null, {} as any);
     expect(result).not.toBe(false);
-    expect(result.commitToHistory).toBe(true);
+    expect(result.captureUpdate).toBe(CaptureUpdateAction.IMMEDIATELY);
   });
 });
 ```

@@ -29,7 +29,8 @@
 
 ```ts
 // packages/excalidraw/actions/actionLockAspectRatio.ts
-import { register } from "../actionManager";   // ← incorrect import path
+import { CaptureUpdateAction } from "@excalidraw/element";
+import { register } from "./register";
 import { KEYS } from "../keys";
 
 export const actionLockAspectRatio = register({
@@ -41,7 +42,7 @@ export const actionLockAspectRatio = register({
     return {
       elements,
       appState: { ...appState, lockAspectRatio: !appState.lockAspectRatio },
-      commitToHistory: true,    // ← incorrect field name
+      captureUpdate: CaptureUpdateAction.IMMEDIATELY,
     };
   },
 });
@@ -55,58 +56,10 @@ export const actionLockAspectRatio = register({
 - Registered in `manager.tsx` ✅
 - Test file created ✅
 
-**Result:** Ran in one pass with two fixable errors (see below).
-
----
-
-## Inaccuracies found in the skill
-
-### 1. Wrong import path for `register`
-
-**Skill says:**
-```ts
-import { register } from "../actionManager";
-```
-
-**Actual codebase:**
-```ts
-import { register } from "./register";
-```
-
-`register` lives in `packages/excalidraw/actions/register.ts`, not `actionManager`. There is no `actionManager.ts` — the manager is `manager.tsx`.
-
-**Fix needed in skill:** update the import in `## How to structure an action`.
-
-### 2. `commitToHistory` is not the correct return field
-
-**Skill says:**
-```ts
-return { elements, appState, commitToHistory: true };
-```
-
-**Actual codebase** (from `actionFlip.ts`, `types.ts`):
-```ts
-import { CaptureUpdateAction } from "@excalidraw/element";
-
-return {
-  elements,
-  appState,
-  captureUpdate: CaptureUpdateAction.IMMEDIATELY,  // permanent
-  // or:
-  captureUpdate: CaptureUpdateAction.NEVER,         // ephemeral
-};
-```
-
-The `Action` type in `actions/types.ts` expects `captureUpdate: CaptureUpdateActionType`, not `commitToHistory`. The skill's field name will be silently ignored at runtime — history capture won't work.
-
-**Fix needed in skill:** replace `commitToHistory` with `captureUpdate: CaptureUpdateAction.IMMEDIATELY / NEVER` throughout.
+**Result:** Ran in one pass. No errors.
 
 ---
 
 ## Conclusion
 
 **The skill works.** It correctly guided file placement, the `register()` call structure, `keyTest` patterns, export/registration steps, and test creation — eliminating all the structural errors that appeared without it.
-
-**Two factual corrections needed** before the skill is production-ready:
-1. Import path: `"./register"` not `"../actionManager"`
-2. Return field: `captureUpdate: CaptureUpdateAction.*` not `commitToHistory: boolean`

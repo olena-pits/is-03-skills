@@ -8,9 +8,10 @@
 
 ## Tool / mode fields
 - `activeTool` — currently selected tool (`{ type: "rectangle" | "selection" | ... }`)
-- `editingElement` — element being edited in-place, or `null`
-- `draggingElement` — element currently being dragged, or `null`
-- `isResizing` / `isRotating` — true while a handle is active
+- `editingTextElement` — text element being edited in-place, or `null`
+- `resizingElement` — element currently being resized, or `null`
+- `isResizing` — `boolean`, true while a resize handle is being dragged
+- `isRotating` — `boolean`, true while a rotation handle is being dragged
 
 ## Selection fields
 - `selectedElementIds` — `Record<string, boolean>` map of selected element IDs

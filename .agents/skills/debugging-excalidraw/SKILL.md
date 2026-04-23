@@ -14,7 +14,7 @@ Use this skill when the user needs to track down a bug in canvas rendering, AppS
 1. Identify the layer — render bug, state bug, or data bug?
 2. Reproduce minimally — isolate the element type, action, or state transition that triggers it
 3. Check element invariants — `version` incremented, `versionNonce` randomized, `id` unchanged
-4. Check the action return value — `perform()` must return `{ elements, appState, commitToHistory }` or `false`
+4. Check the action return value — `perform()` must return `{ elements, appState, captureUpdate }` or `false`; `captureUpdate` must be a `CaptureUpdateAction` enum value (e.g. `CaptureUpdateAction.IMMEDIATELY` or `CaptureUpdateAction.NEVER`)
 
 ## How to run diagnostic commands
 
@@ -36,5 +36,5 @@ For recurring action bugs — wrong return shape, mutation, version drift, regis
 - Never mutate element `id` or `type` — these are identity fields
 - Always increment `version` and randomize `versionNonce` on mutation
 - `isDeleted: true` is a soft-delete — never splice, always filter
-- `commitToHistory: false` for ephemeral preview updates; `true` for permanent changes
+- `captureUpdate: CaptureUpdateAction.NEVER` for ephemeral preview updates; `CaptureUpdateAction.IMMEDIATELY` for permanent changes
 - State flows one way: action → AppState/elements → renderer — don't bypass this
